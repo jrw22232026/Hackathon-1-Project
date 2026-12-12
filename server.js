@@ -22,46 +22,27 @@ app.post('/api/users', async (req, res) => {
     return res.status(400).json({
       error: 'Name, email, experience_level, and at least one target industry are required.',
     });
-  }
-  try {
-    const result = await pool.query(
-      `INSERT INTO users (name, email, experience_level, target_industries)
-       VALUES ($1, $2, $3, $4)
-       ON CONFLICT (email)
-       DO UPDATE SET name = $1, experience_level = $3, target_industries = $4
-       RETURNING *`,
-      [name, email, experience_level, target_industries]
-    );
-    res.status(201).json(result.rows[0]);
-  } catch (err) {
-    console.error('Error saving user:', err);
-    res.status(500).json({ error: 'Database error saving user profile.' });
-  }
-});
-app.post('/api/rsvps', async (req, res) => {
-  const { user_id, event_id } = req.body;
+app.get('/api/rsvps/:userId', async (req, res) => {
+  const { userId } = req.params;
 
-  if (!user_id || !event_id) {
-    return res.status(400).json({ error: 'Both user_id and event_id are required.' });
+  if (Number.isNaN(Number(userId))) {
+    return res.status(400).json({ error: 'Valid numeric userId is required.' });
   }
 
   try {
     const result = await pool.query(
-      `INSERT INTO rsvps (user_id, event_id)
-       VALUES ($1, $2)
-       RETURNING *`,
-      [user_id, event_id]
+      `SELECT rsvps.id AS rsvp_id, rsvps.status, rsvps.created_at AS rsvp_date, events.*
+       FROM rsvps
+       JOIN events ON rsvps.event_id = events.id
+       WHERE rsvps.user_id = $1
+       ORDER BY events.event_date ASC`,
+      [userId]
     );
-    res.status(201).json(result.rows[0]);
+    res.json(result.rows);
   } catch (err) {
-   if (err.code === '23505') {
-      return res.status(409).json({ error: 'You have already signed up for this event.' });
-    }
-    // 23503 = PostgreSQL foreign key violation (user_id or event_id does not exist)
-    if (err.code === '23503') {
-      return res.status(404).json({ error: 'User or event not found.' });
-    }
-    console.error('Error creating RSVP:', err);
-    res.status(500).json({ error: 'Database error saving RSVP.' });
+    console.error('Error fetching user RSVPs:', err);
+    res.status(500).json({ error: 'Database error fetching saved events.' });
   }
 });
+
+
