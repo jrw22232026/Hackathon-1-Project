@@ -6,3 +6,6 @@ const pool = require('./db');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+app.get('/', (req, res) => {
+  res.json({ message: 'Networking Events API is running' });
+});
