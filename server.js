@@ -74,45 +74,6 @@ app.get('/api/events/:id/tips', async (req, res) => {
     return res.status(400).json({ error: 'Valid numeric event id is required.' });
   }
 
-  const industryTemplates = {
-    biotech: {
-      elevator_pitch:
-        'I am a full-stack software engineer focused on building reliable web applications and clean data pipelines that help research and clinical teams turn complex biological data into clear decisions.',
-      recruiter_questions: [
-        'How do your engineering and wet-lab or clinical science teams collaborate on data tools?',
-        'What data integrity or compliance standards do junior engineers learn early on?',
-        'Are there specific internal dashboards or workflow tools your engineering team is scaling this year?',
-      ],
-    },
-    finance: {
-      elevator_pitch:
-        'I am a full-stack developer who enjoys building fast, well-validated APIs and intuitive user interfaces that make financial workflows clear, accurate, and trustworthy.',
-      recruiter_questions: [
-        'How does your engineering team balance shipping new user features with security and reliability?',
-        'What does onboarding look like for an early-career engineer joining a product squad?',
-        'Which parts of your stack handle real-time transaction or analytics updates?',
-      ],
-    },
-    marketing: {
-      elevator_pitch:
-        'I am a full-stack software engineer passionate about building responsive web tools and user-journey analytics that connect customer insights directly to product growth.',
-      recruiter_questions: [
-        'How closely do product engineers work with growth and analytics teams on experiments?',
-        'What metrics or user-behavior tools are most important to your web engineering team right now?',
-        'What kinds of full-stack projects do junior engineers typically own in their first 90 days?',
-      ],
-    },
-    default: {
-      elevator_pitch:
-        'I am a full-stack software engineer experienced with React, Node.js, Express, and PostgreSQL, focused on building practical tools that solve real user problems.',
-      recruiter_questions: [
-        'What qualities help early-career engineers ramp up fastest on your team?',
-        'Can you tell me about a recent full-stack feature your team shipped?',
-        'What does your mentorship and code-review process look like for junior developers?',
-      ],
-    },
-  };
-
   try {
     const eventResult = await pool.query('SELECT * FROM events WHERE id = $1', [id]);
 
