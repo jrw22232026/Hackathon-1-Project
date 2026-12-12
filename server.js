@@ -12,3 +12,14 @@ app.get('/', (req, res) => {
 
 app.post('/api/users', async (req, res) => {
   const { name, email, experience_level, target_industries } = req.body;
+  if (
+    !name ||
+    !email ||
+    !experience_level ||
+    !Array.isArray(target_industries) ||
+    target_industries.length === 0
+  ) {
+    return res.status(400).json({
+      error: 'Name, email, experience_level, and at least one target industry are required.',
+    });
+  }
