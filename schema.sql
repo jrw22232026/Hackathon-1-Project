@@ -18,11 +18,11 @@ CREATE TABLE users (
   experience_level VARCHAR(50) NOT NULL,
   target_industries TEXT[] NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP 
-)
+);
 CREATE TABLE rsvps ( id SERIAL PRIMARY KEY,
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
   event_id INTEGER REFERENCES events(id) ON DELETE CASCADE,
   status VARCHAR(30) DEFAULT 'registered',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE (user_id, event_id)
-)
+);
