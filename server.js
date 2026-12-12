@@ -44,5 +44,26 @@ app.get('/api/rsvps/:userId', async (req, res) => {
     res.status(500).json({ error: 'Database error fetching saved events.' });
   }
 });
+app.delete('/api/rsvps/:id', async (req, res) => {
+  const { id } = req.params;
 
+  if (Number.isNaN(Number(id))) {
+    return res.status(400).json({ error: 'Valid numeric RSVP id is required.' });
+  }
 
+  try {
+    const result = await pool.query(
+      'DELETE FROM rsvps WHERE id = $1 RETURNING *',
+      [id]
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ error: 'RSVP not found.' });
+    }
+
+    res.json({ message: 'RSVP canceled successfully.', deleted: result.rows[0] });
+  } catch (err) {
+    console.error('Error deleting RSVP:', err);
+    res.status(500).json({ error: 'Database error canceling RSVP.' });
+  }
+});
