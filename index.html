@@ -1,0 +1,31 @@
+<!--MAIN APP HTML-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page description">
+  <title>Career-Assistant-App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <h1>Boilerplate Html Here</h1>
+  </header>
+  <main>
+    <p>Boilerplate Html Here</p>
+    <!--MAIN FORM FOR EMAILS, USING DIV CONTAINER-->
+    <div class="Email-Form-Container">
+      <!--CONNECT THIS NEXT LINE TO BACKEND-->
+      <form action="https://formspree.io" method="POST">
+      <input type="text" name="sender_name" placeholder="Name" required>
+      <input type="email" name="reply_address" placeholder="Email" required>
+      <textarea name="body_text" placeholder="Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    </div>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
