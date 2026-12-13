@@ -1,5 +1,5 @@
 |-----------------------------------------------------------------|
-|---------------------CAREER ASSISTANT WEBAPP---------------------|
+|------------------CAREER ASSISTANT WEBAPP------------------------|
 |------------AUTHORED BY: RENE WINFIELD + NOAH DAVISON------------|
 |-----------------------------------------------------------------|
 |DESCRIPTION/APP SCOPE: EMAIL NOTIFIER FOR NETWORKING + JOB FAIRS |
