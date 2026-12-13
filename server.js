@@ -111,6 +111,17 @@ app.delete('/api/rsvps/:id', async (req, res) => {
   }
 });
 
+app.get('/api/events', async (req, res) => {
+     try { 
+        const result = await pool.query( 
+            'SELECT * FROM events ORDER BY event_date ASC' 
+        ); 
+        res.json(result.rows); 
+    } catch (err) { 
+        console.error('Error fetching events:', err); 
+        res.status(500).json({ error: 'Database error fetching events.' });
+     }
+});
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
