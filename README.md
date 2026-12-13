@@ -18,9 +18,8 @@
 |We've added a form to the webapp that adds suggestions/issues. ->|
 |-> We'd love to hear what we could improve on next time! <3      |
 |-----------------------------------------------------------------|
-|------------------------AI-Documentation-------------------------|
-| AI was utilized for this project in a limited capacity via      |
+|-------------------------AI Documentation------------------------|                                            
+| AI was utilized for this project in a limited capacity via 
 |Google Gemini's free tier for research and explanation of API +  |
 | database concepts, as well as limited code snippets that were   |
 | modified and customized by the development team.                |
-|-----------------------------------------------------------------|
