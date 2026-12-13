@@ -22,6 +22,7 @@ app.post('/api/users', async (req, res) => {
     return res.status(400).json({
       error: 'Name, email, experience_level, and at least one target industry are required.',
     });
+}
 app.get('/api/rsvps/:userId', async (req, res) => {
   const { userId } = req.params;
 
