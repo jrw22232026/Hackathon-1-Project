@@ -1,0 +1,55 @@
+<!--MAIN APP HTML-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page description">
+  <title>Career-Assistant-App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <h1>Career-Assistant-App</h1>
+    <hr>
+  </header>
+  <main>
+    <p>Welcome to the Career-Assistant! This Webapp takes your email, and an industry of your choosing, and sends you email updates on local events/job fairs! Try it out in the form below, and leave any suggestions down at the bottom!</p>
+    <hr>
+    <section id="MAIN-EMAIL-FORM">
+    <!--MAIN FORM FOR EMAILS, USING DIV CONTAINER-->
+    <div class="Email-Form-Container">
+      <!--CONNECT THIS NEXT LINE TO BACKEND-->
+      <form action="https://formspree.io" method="POST">
+      <input type="text" name="career_field" placeholder="Career Field" required>
+      <input type="email" name="reply_address" placeholder="Email" required>
+      <button type="submit">Submit</button>
+    </form>
+    </div>
+    </section>
+    <hr>
+    <section id="COMMENTS-SUGGESTIONS-FORM">
+      <!--MAIN COMMENT BOX-->
+      <div class="Comment-Form-Container">
+        <!---->
+        <form id="comment-form">
+      <div>
+      <label for="username">Name:</label>
+      <input type="text" id="username" required placeholder="Your name" />
+      </div>
+       <div>
+      <label for="comment-text">Comment:</label>
+      <textarea id="comment-text" rows="4" required placeholder="Write your comment..."></textarea>
+    </div>
+    <button type="submit">Post Comment</button>
+  </form>
+  <hr>
+  <h3>Comments</h3>
+  <ul id="comment-list"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
