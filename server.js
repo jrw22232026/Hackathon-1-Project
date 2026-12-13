@@ -67,36 +67,6 @@ app.delete('/api/rsvps/:id', async (req, res) => {
     res.status(500).json({ error: 'Database error canceling RSVP.' });
   }
 });
-app.get('/api/events/:id/tips', async (req, res) => {
-  const { id } = req.params;
-
-  if (Number.isNaN(Number(id))) {
-    return res.status(400).json({ error: 'Valid numeric event id is required.' });
-  }
-
-  try {
-    const eventResult = await pool.query('SELECT * FROM events WHERE id = $1', [id]);
-
-    if (eventResult.rowCount === 0) {
-      return res.status(404).json({ error: 'Event not found.' });
-    }
-
-    const event = eventResult.rows[0];
-    const key = event.industry.toLowerCase();
-    const prep = industryTemplates[key] || industryTemplates.default;
-
-    res.json({
-      event_id: event.id,
-      event_title: event.title,
-      industry: event.industry,
-      ...prep,
-    });
-  } catch (err) {
-    console.error('Error generating event tips:', err);
-    res.status(500).json({ error: 'Database error loading networking tips.' });
-  }
-});
-
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
