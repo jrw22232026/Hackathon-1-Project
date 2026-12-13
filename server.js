@@ -10,7 +10,7 @@ app.get('/', (req, res) => {
   res.json({ message: 'Networking Events API is running' });
 });
 
-app.post('/api/users', async (req, res)) => {
+app.post('/api/users', async (req, res) => {
   const { name, email, experience_level, target_industries } = req.body;
   if (
     !name ||
@@ -39,6 +39,28 @@ app.post('/api/users', async (req, res)) => {
         res.status(500).json({ error: 'Database error saving user profile.' });
     }
 });
+app.post('/api/rsvps', async (req, res) => {
+    const { user_id, event_id } = req.body;
+
+    if (!user_id || !event_id) {
+        return res.status(400).json({ error: 'Both user_id and event_id are required.' });
+    }
+
+    try {
+        const result = await pool.query(
+            'INSERT INTO rsvps (user_id, event_id) VALUES ($1, $2) RETURNING *',
+            [user_id, event_id]
+        );
+        res.status(201).json(result.rows[0]);
+    } catch (err) {
+        if (err.code === '23505') {
+            return res.status(409).json({ error: 'User has already RSVPed to this event.' });
+        }
+        console.error('Error creating RSVP:', err);
+        res.status(500).json({ error: 'Database error creating RSVP.' });
+    }
+});
+
 
 app.get('/api/rsvps/:userId', async (req, res) => {
   const { userId } = req.params;
